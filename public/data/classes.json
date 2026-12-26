@@ -1,0 +1,12 @@
+[
+  { "id": "1", "name": "Morning Yoga", "instructor": "Anita Sharma", "date": "2027-01-11", "time": "07:00", "durationMinutes": 60, "capacity": 20, "booked": 12, "level": "Beginner" },
+  { "id": "2", "name": "HIIT Blast", "instructor": "James Cole", "date": "2027-01-11", "time": "18:00", "durationMinutes": 45, "capacity": 15, "booked": 15, "level": "Advanced" },
+  { "id": "3", "name": "Spin Cycle", "instructor": "Maria Lopez", "date": "2027-01-12", "time": "08:00", "durationMinutes": 45, "capacity": 18, "booked": 9, "level": "Intermediate" },
+  { "id": "4", "name": "Pilates Core", "instructor": "Sofia Rossi", "date": "2027-01-12", "time": "17:30", "durationMinutes": 50, "capacity": 16, "booked": 7, "level": "Beginner" },
+  { "id": "5", "name": "Strength Basics", "instructor": "David Kim", "date": "2027-01-13", "time": "09:00", "durationMinutes": 60, "capacity": 12, "booked": 5, "level": "Beginner" },
+  { "id": "6", "name": "Boxing Fitness", "instructor": "Omar Ali", "date": "2027-01-13", "time": "19:00", "durationMinutes": 60, "capacity": 14, "booked": 11, "level": "Intermediate" },
+  { "id": "7", "name": "Zumba Dance", "instructor": "Priya Thapa", "date": "2027-01-14", "time": "18:30", "durationMinutes": 55, "capacity": 25, "booked": 19, "level": "Beginner" },
+  { "id": "8", "name": "Power Lifting", "instructor": "David Kim", "date": "2027-01-15", "time": "16:00", "durationMinutes": 75, "capacity": 8, "booked": 8, "level": "Advanced" },
+  { "id": "9", "name": "Stretch and Recover", "instructor": "Anita Sharma", "date": "2027-01-16", "time": "10:00", "durationMinutes": 40, "capacity": 20, "booked": 4, "level": "Beginner" },
+  { "id": "10", "name": "Circuit Training", "instructor": "James Cole", "date": "2027-01-16", "time": "11:30", "durationMinutes": 45, "capacity": 16, "booked": 10, "level": "Intermediate" }
+]
