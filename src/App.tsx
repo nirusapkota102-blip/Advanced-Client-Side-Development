@@ -1,6 +1,7 @@
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import ClassesPage from './pages/ClassesPage';
+import ClassDetailsPage from './pages/ClassDetailsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/classes" element={<ClassesPage />} />
+          <Route path="/classes/:id" element={<ClassDetailsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

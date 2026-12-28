@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useClassStore } from '../store/classStore';
 
 function ClassesPage() {
@@ -20,7 +21,7 @@ function ClassesPage() {
         <ul>
           {classes.map((c) => (
             <li key={c.id}>
-              {c.name} with {c.instructor}, {c.date} at {c.time}
+              <Link to={`/classes/${c.id}`}>{c.name}</Link> with {c.instructor}, {c.date} at {c.time}
             </li>
           ))}
         </ul>
@@ -30,3 +31,4 @@ function ClassesPage() {
 }
 
 export default ClassesPage;
+
