@@ -3,6 +3,7 @@ import HomePage from './pages/HomePage';
 import ClassesPage from './pages/ClassesPage';
 import ClassDetailsPage from './pages/ClassDetailsPage';
 import AddClassPage from './pages/AddClassPage';
+import EditClassPage from './pages/EditClassPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/classes" element={<ClassesPage />} />
           <Route path="/classes/:id" element={<ClassDetailsPage />} />
+          <Route path="/classes/:id/edit" element={<EditClassPage />} />
           <Route path="/add" element={<AddClassPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
@@ -26,3 +28,4 @@ function App() {
 }
 
 export default App;
+
