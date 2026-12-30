@@ -1,17 +1,12 @@
-import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { useClassStore } from '../store/classStore';
+import { useClasses } from '../hooks/useClasses';
 
 function ClassDetailsPage() {
   const { id } = useParams();
-  const { classes, status, error, loadClasses } = useClassStore();
+  const { classes, isLoading, error } = useClasses();
 
-  useEffect(() => {
-    loadClasses();
-  }, [loadClasses]);
-
-  if (status === 'idle' || status === 'loading') return <p>Loading class...</p>;
-  if (status === 'error') return <p role="alert">{error}</p>;
+  if (isLoading) return <p>Loading class...</p>;
+  if (error) return <p role="alert">{error}</p>;
 
   const fitnessClass = classes.find((c) => c.id === id);
 
@@ -40,4 +35,3 @@ function ClassDetailsPage() {
 }
 
 export default ClassDetailsPage;
-

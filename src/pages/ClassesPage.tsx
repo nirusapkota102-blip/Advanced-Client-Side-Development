@@ -1,16 +1,11 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { useClassStore } from '../store/classStore';
+import ClassCard from '../components/ClassCard';
+import { useClasses } from '../hooks/useClasses';
 
 function ClassesPage() {
-  const { classes, status, error, loadClasses } = useClassStore();
+  const { classes, isLoading, error } = useClasses();
 
-  useEffect(() => {
-    loadClasses();
-  }, [loadClasses]);
-
-  if (status === 'idle' || status === 'loading') return <p>Loading classes...</p>;
-  if (status === 'error') return <p role="alert">{error}</p>;
+  if (isLoading) return <p>Loading classes...</p>;
+  if (error) return <p role="alert">{error}</p>;
 
   return (
     <>
@@ -18,17 +13,12 @@ function ClassesPage() {
       {classes.length === 0 ? (
         <p>No classes available.</p>
       ) : (
-        <ul>
-          {classes.map((c) => (
-            <li key={c.id}>
-              <Link to={`/classes/${c.id}`}>{c.name}</Link> with {c.instructor}, {c.date} at {c.time}
-            </li>
-          ))}
-        </ul>
+        classes.map((c) => <ClassCard key={c.id} fitnessClass={c} />)
       )}
     </>
   );
 }
 
 export default ClassesPage;
+
 
