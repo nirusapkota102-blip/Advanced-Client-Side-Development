@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ClassCard from '../components/ClassCard';
+import StatusMessage from '../components/StatusMessage';
 import { useClasses } from '../hooks/useClasses';
 
 function ClassesPage() {
@@ -7,8 +8,8 @@ function ClassesPage() {
   const [search, setSearch] = useState('');
   const [level, setLevel] = useState('All');
 
-  if (isLoading) return <p>Loading classes...</p>;
-  if (error) return <p role="alert">{error}</p>;
+  if (isLoading) return <StatusMessage message="Loading classes..." />;
+  if (error) return <StatusMessage message={error} isError />;
 
   const term = search.trim().toLowerCase();
   const results = classes.filter(

@@ -1,5 +1,7 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import ClassForm from '../components/ClassForm';
+import ClassNotFound from '../components/ClassNotFound';
+import StatusMessage from '../components/StatusMessage';
 import { useClasses } from '../hooks/useClasses';
 import { useClassStore } from '../store/classStore';
 
@@ -9,19 +11,12 @@ function EditClassPage() {
   const { classes, isLoading, error } = useClasses();
   const updateClass = useClassStore((state) => state.updateClass);
 
-  if (isLoading) return <p>Loading class...</p>;
-  if (error) return <p role="alert">{error}</p>;
+  if (isLoading) return <StatusMessage message="Loading class..." />;
+  if (error) return <StatusMessage message={error} isError />;
 
   const fitnessClass = classes.find((c) => c.id === id);
 
-  if (!fitnessClass) {
-    return (
-      <>
-        <h1>Class not found</h1>
-        <Link to="/classes">Back to classes</Link>
-      </>
-    );
-  }
+  if (!fitnessClass) return <ClassNotFound />;
 
   return (
     <>
@@ -40,4 +35,3 @@ function EditClassPage() {
 }
 
 export default EditClassPage;
-
