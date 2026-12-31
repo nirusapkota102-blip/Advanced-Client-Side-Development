@@ -39,7 +39,9 @@ function ClassesPage() {
       {results.length === 0 ? (
         <p>No classes match your search.</p>
       ) : (
-        results.map((c) => <ClassCard key={c.id} fitnessClass={c} />)
+        <div className="grid">
+          {results.map((c) => <ClassCard key={c.id} fitnessClass={c} />)}
+        </div>
       )}
     </>
   );
